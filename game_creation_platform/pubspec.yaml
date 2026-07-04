@@ -1,0 +1,53 @@
+name: game_creation_platform
+description: "Game Creation Platform - Help children discover they are creators"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Game engine
+  flame: ^1.24.0
+
+  # Navigation
+  go_router: ^15.1.2
+
+  # Persistence
+  shared_preferences: ^2.5.3
+  path_provider: ^2.1.5
+
+  # Internationalisation
+  intl: ^0.20.2
+
+  # Logging
+  logger: ^2.5.0
+
+  cupertino_icons: ^1.0.8
+  path: ^1.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-ExtraBold.ttf
+          weight: 800

@@ -1,0 +1,62 @@
+# =============================================================================
+# Root .gitignore — Game Creation Platform monorepo
+# Covers both the GCPD/ design docs and the game_creation_platform/ Flutter app.
+# The Flutter app has its own .gitignore for app-specific paths; this file adds
+# monorepo-wide coverage so nothing falls through the cracks.
+# =============================================================================
+
+# ---- OS junk ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ---- Editors / IDEs ----
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ---- Flutter / Dart / Pub (recursive, both halves) ----
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/generated_plugin_registrant.dart
+**/doc/api/
+**/coverage/
+
+# Flutter platform build artifacts (recursively so they apply at root too)
+**/ios/Flutter/.last_build_id
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+
+# Symbolication & obfuscation
+**/*.symbols
+**/app.*.map.json
+
+# Logs (keep design docs even if they end in .log? No — ignore stray logs)
+*.log
+
+# Local env / secrets
+.env
+.env.local
+*.local
+
+# Keep these (do NOT ignore):
+# - pubspec.lock  → apps SHOULD commit lockfiles for reproducible builds
+# - .metadata     → tracks Flutter channel/revision, should be committed
