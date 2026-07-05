@@ -2,11 +2,12 @@
 /// ObjectLibraryDrawer displays templates that creators can place in the scene.
 library;
 
-import 'package:flutter/material.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+
 import '../../../core/theme/app_tokens.dart';
-import '../../../game/models/object_model.dart';
 import '../../../game/models/brain_model.dart';
+import '../../../game/models/object_model.dart';
 import '../state/editor_notifier.dart';
 
 class LibraryItem {

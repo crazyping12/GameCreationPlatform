@@ -164,7 +164,7 @@ These systems should remain consistent with the GCPD.
 Before implementing a feature:
 
 1. Read PROJECT_CONTEXT.md
-2. Read IMPLEMENTATION_ORDER.md
+2. Read MILESTONES.md (current progress tracker) and DEVELOPMENT_ROADMAP.md (sequence)
 3. Load only the GCPD documents related to the task.
 4. Do not load unrelated documentation.
 

@@ -47,7 +47,7 @@ class _ContextPropertiesPanelState extends State<ContextPropertiesPanel> {
     final selectedId = widget.notifier.selectionManager.selectedObjectIds.firstOrNull;
     if (selectedId != null) {
       final obj = widget.notifier.activeScene?.objects
-          .firstWhere((o) => o.id == selectedId, orElse: () => _emptyObject());
+          .firstWhere((o) => o.id == selectedId, orElse: _emptyObject);
       if (obj != null && _nameController.text != obj.name) {
         _nameController.text = obj.name;
       }
@@ -84,7 +84,7 @@ class _ContextPropertiesPanelState extends State<ContextPropertiesPanel> {
 
     final obj = notifier.activeScene?.objects.firstWhere(
       (o) => o.id == selectedId,
-      orElse: () => _emptyObject(),
+      orElse: _emptyObject,
     );
 
     if (obj == null || obj.id.isEmpty) {
@@ -233,9 +233,7 @@ class _ContextPropertiesPanelState extends State<ContextPropertiesPanel> {
                               borderRadius: BorderRadius.circular(kRadiusMD),
                             ),
                           ),
-                          onPressed: () {
-                            notifier.duplicateSelected();
-                          },
+                          onPressed: notifier.duplicateSelected,
                         ),
                       ),
                       const SizedBox(width: kSpaceSM),
@@ -251,9 +249,7 @@ class _ContextPropertiesPanelState extends State<ContextPropertiesPanel> {
                               borderRadius: BorderRadius.circular(kRadiusMD),
                             ),
                           ),
-                          onPressed: () {
-                            notifier.deleteSelected();
-                          },
+                          onPressed: notifier.deleteSelected,
                         ),
                       ),
                     ],

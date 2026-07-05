@@ -28,7 +28,7 @@ class AppTheme {
       ),
       textTheme: _buildTextTheme(base.textTheme, fontFamily),
       primaryTextTheme: _buildTextTheme(base.primaryTextTheme, fontFamily),
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: kColorBackground,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -38,7 +38,7 @@ class AppTheme {
           fontWeight: FontWeight.w700,
           color: kColorTextPrimary,
         ),
-        iconTheme: const IconThemeData(color: kColorTextPrimary),
+        iconTheme: IconThemeData(color: kColorTextPrimary),
       ),
       cardTheme: CardThemeData(
         color: kColorSurface,

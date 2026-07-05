@@ -1,13 +1,14 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:game_creation_platform/src/core/storage/project_storage.dart';
+import 'package:game_creation_platform/src/features/editor/state/editor_notifier.dart';
+import 'package:game_creation_platform/src/game/models/brain_model.dart';
+import 'package:game_creation_platform/src/game/models/object_model.dart';
 import 'package:game_creation_platform/src/game/models/project_model.dart';
 import 'package:game_creation_platform/src/game/models/scene_model.dart';
-import 'package:game_creation_platform/src/game/models/object_model.dart';
 import 'package:game_creation_platform/src/game/models/world_model.dart';
-import 'package:game_creation_platform/src/game/models/brain_model.dart';
-import 'package:game_creation_platform/src/features/editor/state/editor_notifier.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -65,7 +66,7 @@ void main() {
     });
 
     test('Mode transition to Play and Stop', () {
-      final characterObj = ObjectModel(
+      const characterObj = ObjectModel(
         id: 'char_id',
         name: 'Fox',
         positionX: 50.0,
@@ -77,9 +78,9 @@ void main() {
         layer: 1,
         type: 'character',
         assetReference: '🦊',
-        skills: const [],
-        brain: const BrainModel(events: []),
-        information: const [],
+        skills: [],
+        brain: BrainModel(events: []),
+        information: [],
       );
       notifier.addObject(characterObj);
 
@@ -99,7 +100,7 @@ void main() {
     });
 
     test('Quick Restart restores snapshots but remains in Play mode', () {
-      final characterObj = ObjectModel(
+      const characterObj = ObjectModel(
         id: 'char_id',
         name: 'Fox',
         positionX: 50.0,
@@ -111,9 +112,9 @@ void main() {
         layer: 1,
         type: 'character',
         assetReference: '🦊',
-        skills: const [],
-        brain: const BrainModel(events: []),
-        information: const [],
+        skills: [],
+        brain: BrainModel(events: []),
+        information: [],
       );
       notifier.addObject(characterObj);
 

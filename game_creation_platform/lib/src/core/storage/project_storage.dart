@@ -5,9 +5,11 @@
 library;
 
 import 'dart:io';
+
 import 'package:meta/meta.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+
 import '../logging/app_logger.dart';
 
 final _log = AppLogger.named('Storage');
@@ -45,13 +47,14 @@ class ProjectStorage {
   @visibleForTesting
   static void initMock(Directory root) {
     final storage = ProjectStorage._();
-    storage._rootDir = root;
-    storage._projectsDir = Directory(p.join(root.path, 'projects'));
-    storage._tempDir = Directory(p.join(root.path, 'temp'));
+    _instance = storage;
+    storage
+      .._rootDir = root
+      .._projectsDir = Directory(p.join(root.path, 'projects'))
+      .._tempDir = Directory(p.join(root.path, 'temp'));
     storage._rootDir.createSync(recursive: true);
     storage._projectsDir.createSync(recursive: true);
     storage._tempDir.createSync(recursive: true);
-    _instance = storage;
   }
 
   static Future<ProjectStorage> init() async {
@@ -60,10 +63,10 @@ class ProjectStorage {
     final storage = ProjectStorage._();
 
     final documents = await getApplicationDocumentsDirectory();
-    storage._rootDir = Directory(p.join(documents.path, 'GameCreationPlatform'));
-    storage._projectsDir =
-        Directory(p.join(storage._rootDir.path, 'projects'));
-    storage._tempDir = Directory(p.join(storage._rootDir.path, 'temp'));
+    storage
+      .._rootDir = Directory(p.join(documents.path, 'GameCreationPlatform'))
+      .._projectsDir = Directory(p.join(storage._rootDir.path, 'projects'))
+      .._tempDir = Directory(p.join(storage._rootDir.path, 'temp'));
 
     await storage._rootDir.create(recursive: true);
     await storage._projectsDir.create(recursive: true);

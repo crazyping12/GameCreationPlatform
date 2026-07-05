@@ -39,8 +39,8 @@ class AppSettings extends ChangeNotifier {
   static Future<AppSettings> init() async {
     if (_instance != null) return _instance!;
     final settings = AppSettings._();
-    settings._prefs = await SharedPreferences.getInstance();
     _instance = settings;
+    settings._prefs = await SharedPreferences.getInstance();
     _log.i('Settings initialised');
     return settings;
   }

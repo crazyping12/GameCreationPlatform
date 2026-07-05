@@ -4,15 +4,16 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'src/core/errors/error_handler.dart';
-import 'src/core/settings/app_settings.dart';
-import 'src/core/storage/project_storage.dart';
-import 'src/core/logging/app_logger.dart';
-import 'src/core/navigation/app_router.dart';
-import 'src/core/theme/app_theme.dart';
-import 'src/core/localization/app_localization.dart';
+
 import 'src/companion/companion_notifier.dart';
 import 'src/companion/companion_provider.dart';
+import 'src/core/errors/error_handler.dart';
+import 'src/core/localization/app_localization.dart';
+import 'src/core/logging/app_logger.dart';
+import 'src/core/navigation/app_router.dart';
+import 'src/core/settings/app_settings.dart';
+import 'src/core/storage/project_storage.dart';
+import 'src/core/theme/app_theme.dart';
 import 'src/features/journey/state/journey_notifier.dart';
 import 'src/features/journey/state/journey_provider.dart';
 
@@ -35,7 +36,7 @@ Future<void> main() async {
   await AppSettings.init();
   await ProjectStorage.init();
 
-  _log.i('Game Creation Platform starting — Milestone 1');
+  _log.i('Game Creation Platform starting — Milestones 1–3 complete, Milestone 4 in progress');
 
   runApp(const GameCreationApp());
 }

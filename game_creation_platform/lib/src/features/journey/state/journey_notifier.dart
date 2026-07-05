@@ -5,7 +5,10 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/logging/app_logger.dart';
 import '../../../core/storage/project_storage.dart';
+
+final _log = AppLogger.named('JourneyNotifier');
 
 class MissionModel {
   const MissionModel({
@@ -150,8 +153,9 @@ class JourneyNotifier extends ChangeNotifier {
           await file.delete();
         }
       }
-    } catch (_) {
+    } catch (e, st) {
       // Graceful fallback in test environments where storage may not exist.
+      _log.w('Failed to delete journey project files', error: e, stackTrace: st);
     }
   }
 
@@ -174,8 +178,9 @@ class JourneyNotifier extends ChangeNotifier {
       }
       _missions = updatedMissions;
       notifyListeners();
-    } catch (_) {
-      // Graceful fallback if SharedPreferences is not initialised in unit test runners
+    } catch (e, st) {
+      // Graceful fallback if SharedPreferences is not initialised in unit test runners.
+      _log.w('Failed to load journey progress', error: e, stackTrace: st);
     }
   }
 
@@ -187,8 +192,9 @@ class JourneyNotifier extends ChangeNotifier {
           .map((m) => m.id)
           .toList();
       await prefs.setStringList(_prefKey, completedIds);
-    } catch (_) {
-      // Graceful fallback inside test environments
+    } catch (e, st) {
+      // Graceful fallback inside test environments.
+      _log.w('Failed to save journey progress', error: e, stackTrace: st);
     }
   }
 }

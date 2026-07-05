@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_creation_platform/src/features/editor/state/editor_notifier.dart';
+import 'package:game_creation_platform/src/game/models/brain_model.dart';
+import 'package:game_creation_platform/src/game/models/object_model.dart';
 import 'package:game_creation_platform/src/game/models/project_model.dart';
 import 'package:game_creation_platform/src/game/models/scene_model.dart';
-import 'package:game_creation_platform/src/game/models/object_model.dart';
 import 'package:game_creation_platform/src/game/models/world_model.dart';
-import 'package:game_creation_platform/src/game/models/brain_model.dart';
-import 'package:game_creation_platform/src/features/editor/state/editor_notifier.dart';
 
 void main() {
   group('Scene Editor Integration Tests', () {
@@ -47,7 +47,7 @@ void main() {
     test('Add object to scene', () {
       expect(notifier.activeScene?.objects, isEmpty);
 
-      final object = ObjectModel(
+      const object = ObjectModel(
         id: 'o_fox',
         name: 'Player Fox',
         positionX: 50.0,
@@ -60,7 +60,7 @@ void main() {
         type: 'character',
         assetReference: '🦊',
         skills: [],
-        brain: const BrainModel(events: []),
+        brain: BrainModel(events: []),
         information: [],
       );
 
@@ -72,7 +72,7 @@ void main() {
     });
 
     test('Selection updates property focus', () {
-      final obj1 = ObjectModel(
+      const obj1 = ObjectModel(
         id: 'obj1',
         name: 'Fox',
         positionX: 0,
@@ -85,7 +85,7 @@ void main() {
         type: 'character',
         assetReference: '🦊',
         skills: [],
-        brain: const BrainModel(events: []),
+        brain: BrainModel(events: []),
         information: [],
       );
       notifier.addObject(obj1);
@@ -97,7 +97,7 @@ void main() {
     });
 
     test('Undo & Redo operations for adding and moving objects', () {
-      final obj1 = ObjectModel(
+      const obj1 = ObjectModel(
         id: 'obj1',
         name: 'Brick',
         positionX: 10.0,
@@ -110,7 +110,7 @@ void main() {
         type: 'platform',
         assetReference: '🧱',
         skills: [],
-        brain: const BrainModel(events: []),
+        brain: BrainModel(events: []),
         information: [],
       );
 
@@ -145,7 +145,7 @@ void main() {
     });
 
     test('Duplicate and delete selected objects', () {
-      final obj1 = ObjectModel(
+      const obj1 = ObjectModel(
         id: 'obj1',
         name: 'Gem',
         positionX: 10.0,
@@ -158,7 +158,7 @@ void main() {
         type: 'collectible',
         assetReference: '💎',
         skills: [],
-        brain: const BrainModel(events: []),
+        brain: BrainModel(events: []),
         information: [],
       );
 

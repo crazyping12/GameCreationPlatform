@@ -6,24 +6,25 @@ import 'package:flame/game.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../companion/companion_notifier.dart';
 import '../../companion/companion_provider.dart';
 import '../../core/errors/platform_scaffold.dart';
-import '../../core/theme/app_tokens.dart';
 import '../../core/storage/project_storage.dart';
+import '../../core/theme/app_tokens.dart';
+import '../../features/journey/components/knowledge_card_modal.dart';
+import '../../features/journey/state/journey_notifier.dart';
+import '../../features/journey/state/journey_provider.dart';
+import '../../game/models/brain_model.dart';
+import '../../game/models/object_model.dart';
 import '../../game/models/project_model.dart';
 import '../../game/models/scene_model.dart';
 import '../../game/models/world_model.dart';
-import '../../game/models/object_model.dart';
-import '../../game/models/brain_model.dart';
-import '../../features/journey/state/journey_notifier.dart';
-import '../../features/journey/state/journey_provider.dart';
-import '../../features/journey/components/knowledge_card_modal.dart';
+import 'components/context_properties_panel.dart';
+import 'components/object_library_drawer.dart';
 import 'state/editor_notifier.dart';
 import 'viewport/editor_game.dart';
 import 'viewport/editor_object_component.dart';
-import 'components/object_library_drawer.dart';
-import 'components/context_properties_panel.dart';
 
 class EditorScreen extends StatefulWidget {
   const EditorScreen({
@@ -111,7 +112,7 @@ class _EditorScreenState extends State<EditorScreen> {
       if (widget.projectId.contains('m2_play_test')) {
         final scene = project.scenes.first;
         if (scene.objects.isEmpty) {
-          final platformObj = ObjectModel(
+          const platformObj = ObjectModel(
             id: 'obj_platform_seed',
             name: 'Brick Floor',
             positionX: 0.0,
@@ -123,11 +124,11 @@ class _EditorScreenState extends State<EditorScreen> {
             layer: 1,
             type: 'platform',
             assetReference: '🧱',
-            skills: const [],
-            brain: const BrainModel(events: []),
-            information: const [],
+            skills: [],
+            brain: BrainModel(events: []),
+            information: [],
           );
-          final characterObj = ObjectModel(
+          const characterObj = ObjectModel(
             id: 'obj_character_seed',
             name: 'Hero Fox',
             positionX: 0.0,
@@ -139,9 +140,9 @@ class _EditorScreenState extends State<EditorScreen> {
             layer: 2,
             type: 'character',
             assetReference: '🦊',
-            skills: const [],
-            brain: const BrainModel(events: []),
-            information: const [],
+            skills: [],
+            brain: BrainModel(events: []),
+            information: [],
           );
           project = project.copyWith(
             scenes: [
@@ -244,13 +245,13 @@ class _EditorScreenState extends State<EditorScreen> {
       companion.registerContext(CompanionContext.editor);
 
       if (id == 'm1_place_hero') {
-        companion.enqueue(CompanionDialogueEntry(
+        companion.enqueue(const CompanionDialogueEntry(
           id: 'm1_complete',
           text: "Wow! You placed Fox! He is ready for adventures! Let's examine what we unlocked.",
           emotion: CompanionEmotion.celebrating,
         ));
       } else if (id == 'm2_play_test') {
-        companion.enqueue(CompanionDialogueEntry(
+        companion.enqueue(const CompanionDialogueEntry(
           id: 'm2_complete',
           text: "Excellent! Fox can jump and move in the Playground. You've completed Chapter 1!",
           emotion: CompanionEmotion.excited,
@@ -501,11 +502,11 @@ class _EditorHeader extends StatelessWidget {
             // Undo / Redo triggers
             IconButton(
               icon: const Icon(Icons.undo_rounded),
-              onPressed: notifier.historyManager.canUndo ? () => notifier.historyManager.undo() : null,
+              onPressed: notifier.historyManager.canUndo ? notifier.historyManager.undo : null,
             ),
             IconButton(
               icon: const Icon(Icons.redo_rounded),
-              onPressed: notifier.historyManager.canRedo ? () => notifier.historyManager.redo() : null,
+              onPressed: notifier.historyManager.canRedo ? notifier.historyManager.redo : null,
             ),
             const SizedBox(width: kSpaceMD),
             // Play Mode trigger
@@ -531,7 +532,7 @@ class _EditorHeader extends StatelessWidget {
             IconButton(
               icon: const Icon(Icons.replay_rounded),
               tooltip: 'Restart Playground',
-              onPressed: () => notifier.restartPlayback(),
+              onPressed: notifier.restartPlayback,
             ),
             const SizedBox(width: kSpaceSM),
             // Stop button

@@ -1,11 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_creation_platform/main.dart';
-import 'package:game_creation_platform/src/companion/companion_widget.dart';
 import 'package:game_creation_platform/src/companion/companion_speech_bubble.dart';
-import 'package:game_creation_platform/src/companion/companion_notifier.dart';
-import 'package:game_creation_platform/src/core/errors/platform_scaffold.dart';
 import 'package:game_creation_platform/src/core/storage/project_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,9 +52,6 @@ void main() {
     });
 
     // Verify we are on the Editor Screen.
-    final editorTextWidgets = find.byType(Text).evaluate().map((el) => (el.widget as Text).data).toList();
-    print('FOUND EDITOR TEXT WIDGETS: $editorTextWidgets');
-
     expect(find.text('Mission 1: Placing the Hero'), findsOneWidget);
 
     // Now let's check if the Companion dialogue is visible.

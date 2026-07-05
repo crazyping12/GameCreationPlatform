@@ -5,9 +5,10 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../companion/companion_notifier.dart';
-import '../../core/theme/app_tokens.dart';
 import '../../core/errors/platform_scaffold.dart';
+import '../../core/theme/app_tokens.dart';
 import 'state/journey_notifier.dart';
 import 'state/journey_provider.dart';
 
@@ -49,7 +50,7 @@ class JourneyScreen extends StatelessWidget {
           TextButton.icon(
             icon: const Icon(Icons.restart_alt_rounded, size: 18),
             label: const Text('Reset Progress', style: TextStyle(fontSize: 12)),
-            onPressed: () => journeyNotifier.resetProgress(),
+            onPressed: journeyNotifier.resetProgress,
           ),
           const SizedBox(width: kSpaceSM),
         ],

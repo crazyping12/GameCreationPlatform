@@ -7,10 +7,11 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../companion/companion_notifier.dart';
+import '../../core/errors/platform_scaffold.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_tokens.dart';
-import '../../core/errors/platform_scaffold.dart';
 import '../../game/flame_boundary_prototype.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -18,28 +19,28 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PlatformScaffold(
+    return const PlatformScaffold(
       companionContext: CompanionContext.home,
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(kSpaceLG),
+          padding: EdgeInsets.all(kSpaceLG),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _Header(),
-              const SizedBox(height: kSpace2XL),
-              const _SectionLabel('Creator Journey'),
-              const SizedBox(height: kSpaceMD),
-              const _JourneyCard(),
-              const SizedBox(height: kSpaceXL),
-              const _SectionLabel('Engine Prototype'),
-              const SizedBox(height: kSpaceSM),
-              const _PrototypeNote(),
-              const SizedBox(height: kSpaceMD),
-              const FlameBoundaryPrototype(),
-              const SizedBox(height: kSpaceXL),
-              const _QuickAccessGrid(),
-              const SizedBox(height: kSpace3XL),
+              _Header(),
+              SizedBox(height: kSpace2XL),
+              _SectionLabel('Creator Journey'),
+              SizedBox(height: kSpaceMD),
+              _JourneyCard(),
+              SizedBox(height: kSpaceXL),
+              _SectionLabel('Engine Prototype'),
+              SizedBox(height: kSpaceSM),
+              _PrototypeNote(),
+              SizedBox(height: kSpaceMD),
+              FlameBoundaryPrototype(),
+              SizedBox(height: kSpaceXL),
+              _QuickAccessGrid(),
+              SizedBox(height: kSpace3XL),
             ],
           ),
         ),

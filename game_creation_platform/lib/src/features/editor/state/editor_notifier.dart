@@ -4,12 +4,14 @@
 library;
 
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+
 import '../../../core/logging/app_logger.dart';
 import '../../../core/storage/project_storage.dart';
+import '../../../game/models/object_model.dart';
 import '../../../game/models/project_model.dart';
 import '../../../game/models/scene_model.dart';
-import '../../../game/models/object_model.dart';
 import '../../../game/models/world_model.dart';
 import '../../../game/state/history_manager.dart';
 import '../../../game/state/selection_manager.dart';

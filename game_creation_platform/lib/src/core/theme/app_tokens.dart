@@ -105,6 +105,6 @@ List<BoxShadow> kShadowGlow = [
   BoxShadow(
     color: kColorPrimary.withValues(alpha: 0.4),
     blurRadius: 24,
-    offset: const Offset(0, 0),
+    offset: Offset.zero,
   ),
 ];

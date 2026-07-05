@@ -1,20 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:game_creation_platform/src/game/models/project_model.dart';
-import 'package:game_creation_platform/src/game/models/world_model.dart';
-import 'package:game_creation_platform/src/game/models/scene_model.dart';
-import 'package:game_creation_platform/src/game/models/object_model.dart';
-import 'package:game_creation_platform/src/game/models/skill_model.dart';
-import 'package:game_creation_platform/src/game/models/information_model.dart';
 import 'package:game_creation_platform/src/game/models/brain_model.dart';
-import 'package:game_creation_platform/src/game/state/selection_manager.dart';
+import 'package:game_creation_platform/src/game/models/information_model.dart';
+import 'package:game_creation_platform/src/game/models/object_model.dart';
+import 'package:game_creation_platform/src/game/models/project_model.dart';
+import 'package:game_creation_platform/src/game/models/scene_model.dart';
+import 'package:game_creation_platform/src/game/models/skill_model.dart';
+import 'package:game_creation_platform/src/game/models/world_model.dart';
 import 'package:game_creation_platform/src/game/state/history_manager.dart';
+import 'package:game_creation_platform/src/game/state/selection_manager.dart';
 
 void main() {
   group('Engine Models Serialization', () {
     test('JSON serialization & deserialization', () {
       final now = DateTime.now();
 
-      final world = WorldModel(
+      const world = WorldModel(
         id: 'w1',
         name: 'Forest Theme',
         background: 'forest.png',
@@ -23,34 +23,34 @@ void main() {
         ambientSound: 'birds.mp3',
       );
 
-      final skill = SkillModel(
+      const skill = SkillModel(
         id: 's1',
         name: 'Super Jump',
         type: 'jump',
         properties: {'force': 450.0},
       );
 
-      final variable = InformationModel(
+      const variable = InformationModel(
         id: 'i1',
         name: 'Score',
         type: InformationType.number,
         value: 10,
       );
 
-      final action = BrainAction(
+      const action = BrainAction(
         id: 'a1',
         type: 'playSound',
         properties: {'sound': 'coin.wav'},
       );
 
-      final condition = BrainCondition(
+      const condition = BrainCondition(
         id: 'c1',
         leftOperand: 'i1',
         operator: '==',
         rightOperand: '10',
       );
 
-      final event = BrainEvent(
+      const event = BrainEvent(
         id: 'e1',
         type: 'objectClicked',
         properties: {},
@@ -58,7 +58,7 @@ void main() {
         actions: [action],
       );
 
-      final object = ObjectModel(
+      const object = ObjectModel(
         id: 'o1',
         name: 'Player 1',
         positionX: 100.0,
@@ -75,7 +75,7 @@ void main() {
         information: [variable],
       );
 
-      final scene = SceneModel(
+      const scene = SceneModel(
         id: 'sc1',
         name: 'Level 1',
         worldId: 'w1',

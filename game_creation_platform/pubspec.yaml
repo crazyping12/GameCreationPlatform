@@ -29,6 +29,9 @@ dependencies:
   # Logging
   logger: ^2.5.0
 
+  # Annotations (@visibleForTesting, @immutable, etc.)
+  meta: ^1.17.0
+
   cupertino_icons: ^1.0.8
   path: ^1.9.1
 

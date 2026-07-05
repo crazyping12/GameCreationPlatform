@@ -70,7 +70,7 @@ class _PlaceholderScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            const Icon(
               Icons.construction_rounded,
               size: 48,
               color: kColorPrimary,
